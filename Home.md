@@ -60,7 +60,330 @@
 
 ## 控件使用
 
+
+
+
+
 ## 说明文档
+
+### 图标按钮
+
+命名空间：**FirstDraft.Controls**
+
+程序集：FirstDraft.dll
+
+图标按钮（**IconButton**）是基于按钮的自定义按钮控件，提供图标和文本同时显示的按钮控件。
+
+```c#
+public class IconButton : System.Windows.Controls.Button
+```
+
+继承   DispatcherObject &rarr; DependencyObject &rarr; Visual &rarr; UIElement &rarr; FrameworkElement &rarr; Control &rarr; ContentControl &rarr; ButtonBase &rarr; Button &rarr; IconButton
+
+属性
+
+| 属性名   | 类型     | 描述                                                   |
+| -------- | -------- | ------------------------------------------------------ |
+| Icon     | Geometry | 获取或设置图标数据，支持StreamGeometry字符串的方式赋值 |
+| IconSize | Double   | 获取或设置图标的大小，默认12像素，大小必须是正数       |
+
+示例
+
+分别显示默认大小的纯图标按钮、18像素的纯图标按钮、默认大小的图文按钮。
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                 <controls:IconButton Margin="5" Icon="{Binding home_line, Source={StaticResource IconSet}}"/>
+                 <controls:IconButton Margin="5" IconSize="18" Icon="{Binding home_fill, Source={StaticResource IconSet}}" />
+                 <controls:IconButton Margin="5" Icon="{Binding record_on, Source={StaticResource IconSet}}" Content="录制"/>
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+ </UserControl>
+```
+
+
+
+### 图标切换按钮
+
+IconToggleButton
+
+命名空间：**FirstDraft.Controls**
+
+程序集：FirstDraft.dll
+
+图标切换按钮（**IconToggleButton**）是基于切换按钮的自定义按钮控件，提供图标和文本同时显示的按钮控件。
+
+```c#
+public class IconToggleButton : System.Windows.Controls.ToggleButton
+```
+
+继承   DispatcherObject &rarr; DependencyObject &rarr; Visual &rarr; UIElement &rarr; FrameworkElement &rarr; Control &rarr; ContentControl &rarr; ButtonBase &rarr; ToggleButton &rarr; IconToggleButton
+
+属性
+
+| 属性名   | 类型     | 描述                                                   |
+| -------- | -------- | ------------------------------------------------------ |
+| Icon     | Geometry | 获取或设置图标数据，支持StreamGeometry字符串的方式赋值 |
+| IconSize | Double   | 获取或设置图标的大小，默认12像素，大小必须是正数       |
+
+示例
+
+分别显示默认大小的纯图标、18像素的纯图标图标状态切换按钮，默认大小的图文状态切换按钮。
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconToggleButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                <controls:IconToggleButton Margin="5" Icon="{Binding tag_line, Source={StaticResource IconSet}}" Content="使能" />
+                <controls:IconToggleButton Margin="5" Icon="{Binding tag_line, Source={StaticResource IconSet}}" />
+                <controls:IconToggleButton Margin="5" Icon="{Binding tag_line, Source={StaticResource IconSet}}" IconSize="18"/>
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+ </UserControl>
+```
+
+
+
+### 图标单选按钮
+
+IconRadioButton
+
+命名空间：**FirstDraft.Controls**
+
+程序集：FirstDraft.dll
+
+图标单选按钮（**IconRadioButton**）是基于单选按钮的自定义按钮控件，提供图标和文本同时显示的按钮控件。
+
+```c#
+public class IconRadioButton : System.Windows.Controls.RadioButton
+```
+
+继承   DispatcherObject &rarr; DependencyObject &rarr; Visual &rarr; UIElement &rarr; FrameworkElement &rarr; Control &rarr; ContentControl &rarr; ButtonBase &rarr; ToggleButton &rarr; RadioButton &rarr; IconRadioButton
+
+属性
+
+| 属性名   | 类型     | 描述                                                   |
+| -------- | -------- | ------------------------------------------------------ |
+| Icon     | Geometry | 获取或设置图标数据，支持StreamGeometry字符串的方式赋值 |
+| IconSize | Double   | 获取或设置图标的大小，默认12像素，大小必须是正数       |
+
+示例
+
+默认样式效果
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconRadioButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                 <controls:IconRadioButton Margin="5" Icon="{Binding tags_line, Source={StaticResource IconSet}}" Content="使能" />
+                 <controls:IconRadioButton Margin="5" Icon="{Binding tags_line, Source={StaticResource IconSet}}" IsChecked="True" Content="选中" />
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+ </UserControl>
+```
+
+预定义样式**LeftNaviIconRaioButton**，常用于导航按钮
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconRadioButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                 <StackPanel Orientation="Vertical">
+                     <controls:IconRadioButton Icon="{Binding tags_line, Source={StaticResource IconSet}}" Content="图标库" Style="{StaticResource LeftNaviIconRaioButton}"/>
+                     <controls:IconRadioButton  Icon="{Binding settings_line, Source={StaticResource IconSet}}" Content="设置" Style="{StaticResource LeftNaviIconRaioButton}" IsChecked="True"/> 
+                </StackPanel>
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+</UserControl>
+```
+
+预定义样式**BottomNaviIconRaioButton**，常用于导航按钮
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconRadioButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <controls:IconRadioButton Icon="{Binding user_line, Source={StaticResource IconSet}}" Content="用户" Style="{StaticResource BottomNaviIconRaioButton}" />
+                    <controls:IconRadioButton  Icon="{Binding infomation_line, Source={StaticResource IconSet}}" Content="关于" Style="{StaticResource BottomNaviIconRaioButton}" IsChecked="True" />
+                </StackPanel>
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+</UserControl>
+```
+
+### 图标文本框
+
+IconTextBox
+
+命名空间：**FirstDraft.Controls**
+
+程序集：FirstDraft.dll
+
+图标文本框（**IconTextBox**）是基于文本框的自定义控件，提供图标和文本同时显示的文本框控件。
+
+```c#
+public class IconTextBox : System.Windows.Controls.TextBox
+```
+
+继承   DispatcherObject &rarr; DependencyObject &rarr; Visual &rarr; UIElement &rarr; FrameworkElement &rarr; Control &rarr; TextBoxBase &rarr; TextBox &rarr; IconTextBox
+
+
+
+属性
+
+| 属性名   | 类型     | 描述                                                         |
+| -------- | -------- | ------------------------------------------------------------ |
+| Icon     | Geometry | 获取或设置图标数据，支持StreamGeometry字符串的方式赋值       |
+| IconSize | Double   | 获取或设置图标的大小，默认12像素，大小必须是正数             |
+| Tag      | String   | 获取或设置文本提示内容<br/>(继承自 [FrameworkElement](https://learn.microsoft.com/zh-cn/dotnet/api/system.windows.frameworkelement?view=windowsdesktop-7.0)) |
+
+示例
+
+表单提交时，文本框中包含图标提示和文本提示。
+
+```xaml
+<UserControl x:Class="FirstDraft.ApplyDemo.Views.ApplyIconToggleButtonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo.Views"
+             xmlns:controls="clr-namespace:FirstDraft.Controls;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+          <Grid>
+        <DockPanel>
+            <WrapPanel  Margin="5">
+                <StackPanel>
+                    <fdcontrol:IconTextBox Icon="{Binding user_fill, Source={StaticResource IconSet}}" Text="" Tag="姓名" Width="200" Margin="5"/>
+                    <fdcontrol:IconTextBox Icon="{Binding phone_fill, Source={StaticResource IconSet}}" Text="" Tag="电话" Width="200" Margin="5"/>
+                    <fdcontrol:IconTextBox Icon="{Binding email_fill, Source={StaticResource IconSet}}" Text="" Tag="电子邮件" Width="200" Margin="5"/>                   
+                </StackPanel>
+             </WrapPanel>
+        </DockPanel>
+    </Grid>       
+ </UserControl>
+```
+
+
+
+### Fd窗口
+
+FdWindow
+
+命名空间：**FirstDraft**
+
+程序集：FirstDraft.dll
+
+Fd窗口（**FdWindow**）是基于窗口的自定义控件，提供只保留窗口操作（最小化、最大化、窗口化、关闭...）的窗口控件。
+
+```c#
+public class FdWindow : System.Windows.Window
+```
+
+继承   DispatcherObject &rarr; DependencyObject &rarr; Visual &rarr; UIElement &rarr; FrameworkElement &rarr; Control &rarr; ContentControl &rarr; Window &rarr; FdWindow
+
+字段
+
+| 属性名                   | 类型               | 描述                                                     |
+| ------------------------ | ------------------ | -------------------------------------------------------- |
+| mWindowResizer           | WindowResizer      | 窗口大小调整器辅助对象，用于在各种状态下保持窗口大小正确 |
+| mDockPosition            | WindowDockPosition | 记录上一次窗口停靠状态                                   |
+| normalWindowCornerRadius | CornerRadius       | 记录窗口圆角半径大小，默认无圆角                         |
+| normalMarginSize         | Thickness          | 记录窗口外边框的大小，默认10像素                         |
+
+属性
+
+| 属性名                  | 类型         | 描述                                                         |
+| ----------------------- | ------------ | ------------------------------------------------------------ |
+| BeingMoved              | Boolean      | 获取窗口是否在拖拽移动                                       |
+| Borderless              | Boolean      | 获取窗口是否为无边框<br/>窗口停靠或者最大化时无边框          |
+| ResizeBorder            | Int32        | 获取窗口周围调整大小边框的大小                               |
+| ResizeBorderThickness   | Thickness    | 获取窗口周围调整大小边框的大小，考虑外部边距<br/>WindowChrome中ResizeBorderThickness的默认绑定值 |
+| InnerContentPadding     | Thickness    | 获取窗口内部内容的填充内边距大小                             |
+| OuterMarginSize         | Thickness    | 获取窗口周围允许放置阴影的边距                               |
+| FlatBorderThickness     | Int32        | 获取停靠时窗口周围的矩形边框                                 |
+| WindowCornerRadius      | CornerRadius | 获取窗口边缘圆角的半径                                       |
+| CaptionHeight           | Int32        | 获取或设置窗口捕获区域的高度<br/>WindowChrome中CaptionHeight的默认绑定值 |
+| CaptionHeightGridLength | GridLength   | 获取窗口捕获区域的高度<br/>用于绑定窗口操作按钮的高度        |
+| OuterMarginBlurRadius   | Int32        | 获取窗口周围允许放置阴影的BlurRadius                         |
+
+示例
+
+空的Fd窗口样式。
+
+```xaml
+<fd:FdWindow x:Class="FirstDraft.ApplyDemo.MainWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo"
+             xmlns:fd="clr-namespace:FirstDraft;assembly=FirstDraft"
+             mc:Ignorable="d" 
+             WindowStartupLocation="CenterScreen"
+             Title="{Binding WindowsTitle}" Height="600" Width="1100">
+    <fd:FdWindow.Resources>
+        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource BaseTextBlock}"/>
+    </fd:FdWindow.Resources>
+    <Grid>
+        
+    </Grid>
+</fd:FdWindow>
+```
 
 
 
