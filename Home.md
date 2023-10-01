@@ -4,6 +4,22 @@
 
 ## 控件概览
 
+- 新样式控件
+  - 按钮（Button）
+  - 切换按钮（ToggleButton）
+  - 单选按钮（RadioButton）
+  - 复选框（CheckBox）
+  - 文本框（TextBox）
+  - 下拉选项框（ComboBox）
+  - 滑动条（Slider）
+  - 密码框（PasswordBox）
+- 自定义控件
+  - 图标按钮（IconButton）
+  - 图标切换按钮（IconToggleButton）
+  - 图标单选按钮（IconRadioButton）
+  - 图标文本框（IconTextBox）
+  - Fd窗口（FdWindow）
+
 
 
 
@@ -60,7 +76,90 @@
 
 ## 控件使用
 
+### FdWindow 窗口
 
+**FdWindow**是基于WPF的默认**Window**控件派生的自定义窗口控件，它基于*WindowResizer*实现的，样式定义中使用到*WindowChrome*来实现窗口行为动作的交互。默认的窗口的样式为**NoTitleIconFdWindow**，样式简单，只保留了窗口的基本控制（拖拽、缩放、最大化、最小化、菜单栏和关闭）。
+
+如果需要使用FdWindow作为用户的窗口，其使用步骤如下，前提是你已经按照**引入项目**添加了项目的相关引用加载。
+
+我们在已创建好的窗口**Window1.xaml**上使用。默认代码如下：
+
+1. Window1.xaml
+
+   ```xaml
+   <Window x:Class="FirstDraft.ApplyDemo.Window1"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:local="clr-namespace:FirstDraft.ApplyDemo"
+           mc:Ignorable="d"
+           Title="Window1" Height="450" Width="800">
+       <Grid>
+           <TextBlock Text="using FdWindow" Background="AliceBlue"/>
+       </Grid>
+   </Window>
+   
+   ```
+
+2. Window1.xaml.cs
+
+   ```c#
+   using System.Windows;
+   
+   namespace FirstDraft.ApplyDemo
+   {
+       /// <summary>
+       /// Interaction logic for Window1.xaml
+       /// </summary>
+       public partial class Window1 : Window
+       {
+           public Window1()
+           {
+               InitializeComponent();
+           }
+       }
+   }
+   ```
+
+修改xaml.cs文件中Window1继承的基类为**FdWindow**
+
+```c#
+using FirstDraft;
+using System.Windows;
+
+namespace FirstDraft.ApplyDemo
+{
+    /// <summary>
+    /// Interaction logic for Window1.xaml
+    /// </summary>
+    public partial class Window1 : FdWindow
+    {
+        public Window1()
+        {
+            InitializeComponent();
+        }
+    }
+}
+```
+
+在xaml文件中添加FdWindow的命名空间fd，并修改根阶段为*fd:FdWindow*
+
+```xaml
+<fd:FdWindow x:Class="FirstDraft.ApplyDemo.Window1"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:FirstDraft.ApplyDemo"
+             xmlns:fd="clr-namespace:FirstDraft;assembly=FirstDraft"
+             mc:Ignorable="d"
+             Title="Window1" Height="450" Width="800">
+    <Grid>
+        <TextBlock Text="using FdWindow" Background="AliceBlue"/>
+    </Grid>
+</fd:FdWindow>
+```
 
 
 
